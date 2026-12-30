@@ -1,27 +1,15 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { blogArticlesPublishedRead } from './blog-articles-published-read.api'
+import type { blogArticlesPublishedRead } from './blog-articles-published-read.api'
+import { articleExcerpt } from '@/utils/articleExcerpt'
 import { formatDate } from '@/utils/formatDate'
 import { EditorMarkdown } from '@/components/PlateMarkdown'
 
-const BlogHomePage = () => {
-  const { data: articles, isPending } = useQuery({
-    queryKey: ['blogArticlesPublishedRead'],
-    queryFn: blogArticlesPublishedRead,
-  })
+type BlogHomePageProps = {
+  articles: Awaited<ReturnType<typeof blogArticlesPublishedRead>>
+}
 
-  if (isPending) {
-    return (
-      <div
-        className="flex flex-1 items-center justify-center bg-white text-sm text-neutral-500"
-        style={{ fontFamily: 'Inter, sans-serif' }}
-      >
-        Loading...
-      </div>
-    )
-  }
-
-  if (!articles || articles.length === 0) {
+const BlogHomePage = ({ articles }: BlogHomePageProps) => {
+  if (articles.length === 0) {
     return (
       <div
         className="flex flex-1 items-center justify-center bg-white text-neutral-900"
@@ -62,12 +50,7 @@ const BlogHomePage = () => {
                 <p className="mb-1 text-xs text-neutral-500">{date}</p>
                 <h2 className="text-2xl font-semibold leading-snug text-neutral-900">{article.title}</h2>
                 <div className="mt-1 text-sm leading-relaxed text-neutral-600">
-                  <EditorMarkdown>
-                    {article.content
-                      .replace(/[*_#`[\]]/g, '')
-                      .replace(/\s+/g, ' ')
-                      .slice(0, 140) + (article.content.length > 140 ? '…' : '')}
-                  </EditorMarkdown>
+                  <EditorMarkdown>{articleExcerpt(article.content)}</EditorMarkdown>
                 </div>
               </div>
             </article>

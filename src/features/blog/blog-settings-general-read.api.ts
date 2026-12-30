@@ -19,5 +19,9 @@ export const blogSettingsGeneralRead = createServerFn({ method: 'GET' }).handler
     ? validateSettings('favicon', faviconRow.value)
     : { url: null, key: null, mimetype: null }
 
-  return { general: validGeneralSettings, favicon: validFaviconSettings }
+  return {
+    general: validGeneralSettings,
+    favicon: validFaviconSettings,
+    baseUrl: process.env.BASE_URL?.replace(/\/$/, ''),
+  }
 })

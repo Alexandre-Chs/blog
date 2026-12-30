@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, isNotNull, lte } from 'drizzle-orm'
 import z from 'zod'
 import { articles, articlesToMedias, medias, user } from '@/db/schema'
 import { db } from '@/index'
@@ -36,7 +36,7 @@ export const blogArticleRead = createServerFn({ method: 'GET' })
         and(eq(articles.id, articlesToMedias.articleId), eq(articlesToMedias.role, 'thumbnail')),
       )
       .leftJoin(medias, eq(articlesToMedias.mediaId, medias.id))
-      .where(eq(articles.slug, data.slug))
+      .where(and(eq(articles.slug, data.slug), isNotNull(articles.publishedAt), lte(articles.publishedAt, new Date())))
       .limit(1)
 
     const row = rows.at(0)
