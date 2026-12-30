@@ -10,43 +10,45 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as BlogRouteRouteImport } from './routes/_blog/route'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/_blog/index'
-import { Route as AdminSignUpRouteImport } from './routes/admin/sign-up'
-import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as BlogAboutRouteImport } from './routes/_blog/about'
 import { Route as AdminLayoutRouteRouteImport } from './routes/admin/_layout/route'
-import { Route as AdminLayoutIndexRouteImport } from './routes/admin/_layout/index'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminSignUpRouteImport } from './routes/admin/sign-up'
 import { Route as BlogSlugIndexRouteImport } from './routes/_blog/$slug/index'
+import { Route as AdminLayoutIndexRouteImport } from './routes/admin/_layout/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AdminLayoutSettingsIndexRouteImport } from './routes/admin/_layout/settings/index'
-import { Route as AdminLayoutPlannerIndexRouteImport } from './routes/admin/_layout/planner/index'
-import { Route as AdminLayoutCalendarIndexRouteImport } from './routes/admin/_layout/calendar/index'
-import { Route as AdminLayoutArticlesIndexRouteImport } from './routes/admin/_layout/articles/index'
 import { Route as AdminLayoutAnalyticsIndexRouteImport } from './routes/admin/_layout/analytics/index'
-import { Route as AdminLayoutSettingsGalleryIndexRouteImport } from './routes/admin/_layout/settings/gallery/index'
-import { Route as AdminLayoutSettingsAiIndexRouteImport } from './routes/admin/_layout/settings/ai/index'
-import { Route as AdminLayoutSettingsAboutIndexRouteImport } from './routes/admin/_layout/settings/about/index'
+import { Route as AdminLayoutArticlesIndexRouteImport } from './routes/admin/_layout/articles/index'
+import { Route as AdminLayoutCalendarIndexRouteImport } from './routes/admin/_layout/calendar/index'
+import { Route as AdminLayoutPlannerIndexRouteImport } from './routes/admin/_layout/planner/index'
+import { Route as AdminLayoutSettingsIndexRouteImport } from './routes/admin/_layout/settings/index'
 import { Route as AdminLayoutArticlesCreateIndexRouteImport } from './routes/admin/_layout/articles/create/index'
+import { Route as AdminLayoutSettingsAboutIndexRouteImport } from './routes/admin/_layout/settings/about/index'
+import { Route as AdminLayoutSettingsAiIndexRouteImport } from './routes/admin/_layout/settings/ai/index'
+import { Route as AdminLayoutSettingsGalleryIndexRouteImport } from './routes/admin/_layout/settings/gallery/index'
 import { Route as AdminLayoutArticlesArticleIdEditIndexRouteImport } from './routes/admin/_layout/articles/$articleId/edit/index'
 
 const BlogRouteRoute = BlogRouteRouteImport.update({
   id: '/_blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => BlogRouteRoute,
-} as any)
-const AdminSignUpRoute = AdminSignUpRouteImport.update({
-  id: '/admin/sign-up',
-  path: '/admin/sign-up',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin/login',
-  path: '/admin/login',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogAboutRoute = BlogAboutRouteImport.update({
   id: '/about',
@@ -58,36 +60,35 @@ const AdminLayoutRouteRoute = AdminLayoutRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminLayoutIndexRoute = AdminLayoutIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminLayoutRouteRoute,
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSignUpRoute = AdminSignUpRouteImport.update({
+  id: '/admin/sign-up',
+  path: '/admin/sign-up',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugIndexRoute = BlogSlugIndexRouteImport.update({
   id: '/$slug/',
   path: '/$slug/',
   getParentRoute: () => BlogRouteRoute,
 } as any)
+const AdminLayoutIndexRoute = AdminLayoutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLayoutRouteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminLayoutSettingsIndexRoute =
-  AdminLayoutSettingsIndexRouteImport.update({
-    id: '/settings/',
-    path: '/settings/',
-    getParentRoute: () => AdminLayoutRouteRoute,
-  } as any)
-const AdminLayoutPlannerIndexRoute = AdminLayoutPlannerIndexRouteImport.update({
-  id: '/planner/',
-  path: '/planner/',
-  getParentRoute: () => AdminLayoutRouteRoute,
-} as any)
-const AdminLayoutCalendarIndexRoute =
-  AdminLayoutCalendarIndexRouteImport.update({
-    id: '/calendar/',
-    path: '/calendar/',
+const AdminLayoutAnalyticsIndexRoute =
+  AdminLayoutAnalyticsIndexRouteImport.update({
+    id: '/analytics/',
+    path: '/analytics/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
 const AdminLayoutArticlesIndexRoute =
@@ -96,22 +97,27 @@ const AdminLayoutArticlesIndexRoute =
     path: '/articles/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
-const AdminLayoutAnalyticsIndexRoute =
-  AdminLayoutAnalyticsIndexRouteImport.update({
-    id: '/analytics/',
-    path: '/analytics/',
+const AdminLayoutCalendarIndexRoute =
+  AdminLayoutCalendarIndexRouteImport.update({
+    id: '/calendar/',
+    path: '/calendar/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
-const AdminLayoutSettingsGalleryIndexRoute =
-  AdminLayoutSettingsGalleryIndexRouteImport.update({
-    id: '/settings/gallery/',
-    path: '/settings/gallery/',
+const AdminLayoutPlannerIndexRoute = AdminLayoutPlannerIndexRouteImport.update({
+  id: '/planner/',
+  path: '/planner/',
+  getParentRoute: () => AdminLayoutRouteRoute,
+} as any)
+const AdminLayoutSettingsIndexRoute =
+  AdminLayoutSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
-const AdminLayoutSettingsAiIndexRoute =
-  AdminLayoutSettingsAiIndexRouteImport.update({
-    id: '/settings/ai/',
-    path: '/settings/ai/',
+const AdminLayoutArticlesCreateIndexRoute =
+  AdminLayoutArticlesCreateIndexRouteImport.update({
+    id: '/articles/create/',
+    path: '/articles/create/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
 const AdminLayoutSettingsAboutIndexRoute =
@@ -120,10 +126,16 @@ const AdminLayoutSettingsAboutIndexRoute =
     path: '/settings/about/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
-const AdminLayoutArticlesCreateIndexRoute =
-  AdminLayoutArticlesCreateIndexRouteImport.update({
-    id: '/articles/create/',
-    path: '/articles/create/',
+const AdminLayoutSettingsAiIndexRoute =
+  AdminLayoutSettingsAiIndexRouteImport.update({
+    id: '/settings/ai/',
+    path: '/settings/ai/',
+    getParentRoute: () => AdminLayoutRouteRoute,
+  } as any)
+const AdminLayoutSettingsGalleryIndexRoute =
+  AdminLayoutSettingsGalleryIndexRouteImport.update({
+    id: '/settings/gallery/',
+    path: '/settings/gallery/',
     getParentRoute: () => AdminLayoutRouteRoute,
   } as any)
 const AdminLayoutArticlesArticleIdEditIndexRoute =
@@ -134,26 +146,30 @@ const AdminLayoutArticlesArticleIdEditIndexRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof BlogIndexRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AdminLayoutRouteRouteWithChildren
   '/about': typeof BlogAboutRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/sign-up': typeof AdminSignUpRoute
-  '/': typeof BlogIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/$slug': typeof BlogSlugIndexRoute
+  '/$slug/': typeof BlogSlugIndexRoute
   '/admin/': typeof AdminLayoutIndexRoute
-  '/admin/analytics': typeof AdminLayoutAnalyticsIndexRoute
-  '/admin/articles': typeof AdminLayoutArticlesIndexRoute
-  '/admin/calendar': typeof AdminLayoutCalendarIndexRoute
-  '/admin/planner': typeof AdminLayoutPlannerIndexRoute
-  '/admin/settings': typeof AdminLayoutSettingsIndexRoute
-  '/admin/articles/create': typeof AdminLayoutArticlesCreateIndexRoute
-  '/admin/settings/about': typeof AdminLayoutSettingsAboutIndexRoute
-  '/admin/settings/ai': typeof AdminLayoutSettingsAiIndexRoute
-  '/admin/settings/gallery': typeof AdminLayoutSettingsGalleryIndexRoute
-  '/admin/articles/$articleId/edit': typeof AdminLayoutArticlesArticleIdEditIndexRoute
+  '/admin/analytics/': typeof AdminLayoutAnalyticsIndexRoute
+  '/admin/articles/': typeof AdminLayoutArticlesIndexRoute
+  '/admin/calendar/': typeof AdminLayoutCalendarIndexRoute
+  '/admin/planner/': typeof AdminLayoutPlannerIndexRoute
+  '/admin/settings/': typeof AdminLayoutSettingsIndexRoute
+  '/admin/articles/create/': typeof AdminLayoutArticlesCreateIndexRoute
+  '/admin/settings/about/': typeof AdminLayoutSettingsAboutIndexRoute
+  '/admin/settings/ai/': typeof AdminLayoutSettingsAiIndexRoute
+  '/admin/settings/gallery/': typeof AdminLayoutSettingsGalleryIndexRoute
+  '/admin/articles/$articleId/edit/': typeof AdminLayoutArticlesArticleIdEditIndexRoute
 }
 export interface FileRoutesByTo {
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof BlogAboutRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/sign-up': typeof AdminSignUpRoute
@@ -175,6 +191,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_blog': typeof BlogRouteRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/_layout': typeof AdminLayoutRouteRouteWithChildren
   '/_blog/about': typeof BlogAboutRoute
   '/admin/login': typeof AdminLoginRoute
@@ -197,26 +215,30 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/admin'
     | '/about'
     | '/admin/login'
     | '/admin/sign-up'
-    | '/'
     | '/api/auth/$'
-    | '/$slug'
+    | '/$slug/'
     | '/admin/'
-    | '/admin/analytics'
-    | '/admin/articles'
-    | '/admin/calendar'
-    | '/admin/planner'
-    | '/admin/settings'
-    | '/admin/articles/create'
-    | '/admin/settings/about'
-    | '/admin/settings/ai'
-    | '/admin/settings/gallery'
-    | '/admin/articles/$articleId/edit'
+    | '/admin/analytics/'
+    | '/admin/articles/'
+    | '/admin/calendar/'
+    | '/admin/planner/'
+    | '/admin/settings/'
+    | '/admin/articles/create/'
+    | '/admin/settings/about/'
+    | '/admin/settings/ai/'
+    | '/admin/settings/gallery/'
+    | '/admin/articles/$articleId/edit/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/about'
     | '/admin/login'
     | '/admin/sign-up'
@@ -237,6 +259,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_blog'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/admin/_layout'
     | '/_blog/about'
     | '/admin/login'
@@ -259,6 +283,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   BlogRouteRoute: typeof BlogRouteRouteWithChildren
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminLayoutRouteRoute: typeof AdminLayoutRouteRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdminSignUpRoute: typeof AdminSignUpRoute
@@ -270,8 +296,22 @@ declare module '@tanstack/react-router' {
     '/_blog': {
       id: '/_blog'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof BlogRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_blog/': {
@@ -280,20 +320,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRouteRoute
-    }
-    '/admin/sign-up': {
-      id: '/admin/sign-up'
-      path: '/admin/sign-up'
-      fullPath: '/admin/sign-up'
-      preLoaderRoute: typeof AdminSignUpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/_blog/about': {
       id: '/_blog/about'
@@ -309,19 +335,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/sign-up': {
+      id: '/admin/sign-up'
+      path: '/admin/sign-up'
+      fullPath: '/admin/sign-up'
+      preLoaderRoute: typeof AdminSignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_blog/$slug/': {
+      id: '/_blog/$slug/'
+      path: '/$slug'
+      fullPath: '/$slug/'
+      preLoaderRoute: typeof BlogSlugIndexRouteImport
+      parentRoute: typeof BlogRouteRoute
+    }
     '/admin/_layout/': {
       id: '/admin/_layout/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminLayoutIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
-    }
-    '/_blog/$slug/': {
-      id: '/_blog/$slug/'
-      path: '/$slug'
-      fullPath: '/$slug'
-      preLoaderRoute: typeof BlogSlugIndexRouteImport
-      parentRoute: typeof BlogRouteRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -330,73 +370,73 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/_layout/settings/': {
-      id: '/admin/_layout/settings/'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminLayoutSettingsIndexRouteImport
-      parentRoute: typeof AdminLayoutRouteRoute
-    }
-    '/admin/_layout/planner/': {
-      id: '/admin/_layout/planner/'
-      path: '/planner'
-      fullPath: '/admin/planner'
-      preLoaderRoute: typeof AdminLayoutPlannerIndexRouteImport
-      parentRoute: typeof AdminLayoutRouteRoute
-    }
-    '/admin/_layout/calendar/': {
-      id: '/admin/_layout/calendar/'
-      path: '/calendar'
-      fullPath: '/admin/calendar'
-      preLoaderRoute: typeof AdminLayoutCalendarIndexRouteImport
+    '/admin/_layout/analytics/': {
+      id: '/admin/_layout/analytics/'
+      path: '/analytics'
+      fullPath: '/admin/analytics/'
+      preLoaderRoute: typeof AdminLayoutAnalyticsIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
     '/admin/_layout/articles/': {
       id: '/admin/_layout/articles/'
       path: '/articles'
-      fullPath: '/admin/articles'
+      fullPath: '/admin/articles/'
       preLoaderRoute: typeof AdminLayoutArticlesIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
-    '/admin/_layout/analytics/': {
-      id: '/admin/_layout/analytics/'
-      path: '/analytics'
-      fullPath: '/admin/analytics'
-      preLoaderRoute: typeof AdminLayoutAnalyticsIndexRouteImport
+    '/admin/_layout/calendar/': {
+      id: '/admin/_layout/calendar/'
+      path: '/calendar'
+      fullPath: '/admin/calendar/'
+      preLoaderRoute: typeof AdminLayoutCalendarIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
-    '/admin/_layout/settings/gallery/': {
-      id: '/admin/_layout/settings/gallery/'
-      path: '/settings/gallery'
-      fullPath: '/admin/settings/gallery'
-      preLoaderRoute: typeof AdminLayoutSettingsGalleryIndexRouteImport
+    '/admin/_layout/planner/': {
+      id: '/admin/_layout/planner/'
+      path: '/planner'
+      fullPath: '/admin/planner/'
+      preLoaderRoute: typeof AdminLayoutPlannerIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
-    '/admin/_layout/settings/ai/': {
-      id: '/admin/_layout/settings/ai/'
-      path: '/settings/ai'
-      fullPath: '/admin/settings/ai'
-      preLoaderRoute: typeof AdminLayoutSettingsAiIndexRouteImport
-      parentRoute: typeof AdminLayoutRouteRoute
-    }
-    '/admin/_layout/settings/about/': {
-      id: '/admin/_layout/settings/about/'
-      path: '/settings/about'
-      fullPath: '/admin/settings/about'
-      preLoaderRoute: typeof AdminLayoutSettingsAboutIndexRouteImport
+    '/admin/_layout/settings/': {
+      id: '/admin/_layout/settings/'
+      path: '/settings'
+      fullPath: '/admin/settings/'
+      preLoaderRoute: typeof AdminLayoutSettingsIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
     '/admin/_layout/articles/create/': {
       id: '/admin/_layout/articles/create/'
       path: '/articles/create'
-      fullPath: '/admin/articles/create'
+      fullPath: '/admin/articles/create/'
       preLoaderRoute: typeof AdminLayoutArticlesCreateIndexRouteImport
+      parentRoute: typeof AdminLayoutRouteRoute
+    }
+    '/admin/_layout/settings/about/': {
+      id: '/admin/_layout/settings/about/'
+      path: '/settings/about'
+      fullPath: '/admin/settings/about/'
+      preLoaderRoute: typeof AdminLayoutSettingsAboutIndexRouteImport
+      parentRoute: typeof AdminLayoutRouteRoute
+    }
+    '/admin/_layout/settings/ai/': {
+      id: '/admin/_layout/settings/ai/'
+      path: '/settings/ai'
+      fullPath: '/admin/settings/ai/'
+      preLoaderRoute: typeof AdminLayoutSettingsAiIndexRouteImport
+      parentRoute: typeof AdminLayoutRouteRoute
+    }
+    '/admin/_layout/settings/gallery/': {
+      id: '/admin/_layout/settings/gallery/'
+      path: '/settings/gallery'
+      fullPath: '/admin/settings/gallery/'
+      preLoaderRoute: typeof AdminLayoutSettingsGalleryIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
     '/admin/_layout/articles/$articleId/edit/': {
       id: '/admin/_layout/articles/$articleId/edit/'
       path: '/articles/$articleId/edit'
-      fullPath: '/admin/articles/$articleId/edit'
+      fullPath: '/admin/articles/$articleId/edit/'
       preLoaderRoute: typeof AdminLayoutArticlesArticleIdEditIndexRouteImport
       parentRoute: typeof AdminLayoutRouteRoute
     }
@@ -453,6 +493,8 @@ const AdminLayoutRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   BlogRouteRoute: BlogRouteRouteWithChildren,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminLayoutRouteRoute: AdminLayoutRouteRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdminSignUpRoute: AdminSignUpRoute,

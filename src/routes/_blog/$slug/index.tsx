@@ -27,6 +27,20 @@ export const Route = createFileRoute('/_blog/$slug/')({
         { property: 'og:description', content: description },
         ...(image ? [{ property: 'og:image', content: image }] : []),
         { name: 'twitter:card', content: image ? 'summary_large_image' : 'summary' },
+        {
+          'script:ld+json': {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: article.title,
+            description,
+            image: image ?? undefined,
+            url: baseUrl && `${baseUrl}/${article.slug}`,
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt,
+            author: { '@type': 'Person', name: article.authorName },
+            publisher: { '@type': 'Organization', name: general.name },
+          },
+        },
       ],
       links: baseUrl ? [{ rel: 'canonical', href: `${baseUrl}/${article.slug}` }] : [],
     }

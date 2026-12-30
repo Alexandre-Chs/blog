@@ -19,7 +19,17 @@ export const articlesArticleUpdate = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { articleId, title, content } = data
     const trimmedTitle = title.trim()
-    const slug = await generateUniqueSlug(trimmedTitle)
+
+    const [current] = await db
+      .select({ title: articles.title, slug: articles.slug, publishedAt: articles.publishedAt })
+      .from(articles)
+      .where(eq(articles.id, articleId))
+      .limit(1)
+
+    // An article online keeps its address, or its links and its place in search engines are lost.
+    const isOnline = current?.publishedAt && current.publishedAt <= new Date()
+    const slug =
+      current && (isOnline || current.title === trimmedTitle) ? current.slug : await generateUniqueSlug(trimmedTitle)
 
     const [updatedArticle] = await db
       .update(articles)
