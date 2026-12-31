@@ -49,7 +49,7 @@ export const blogArticleRead = createServerFn({ method: 'GET' })
 
     const base: BlogArticle = {
       ...article,
-      authorName: authorName ?? 'Unknown author',
+      authorName: authorName?.trim() ?? '',
     }
 
     if (media && media.id) {

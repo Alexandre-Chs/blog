@@ -37,7 +37,10 @@ export const Route = createFileRoute('/_blog/$slug/')({
             url: baseUrl && `${baseUrl}/${article.slug}`,
             datePublished: article.publishedAt,
             dateModified: article.updatedAt,
-            author: { '@type': 'Person', name: article.authorName },
+            // An account can have no name: the blog itself signs the article then.
+            author: article.authorName
+              ? { '@type': 'Person', name: article.authorName }
+              : { '@type': 'Organization', name: general.name },
             publisher: { '@type': 'Organization', name: general.name },
           },
         },
